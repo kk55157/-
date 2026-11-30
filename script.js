@@ -68,38 +68,42 @@
       ]
     },
     styling: {
-      number: "03",
-      title: "AI 换衣",
-      en: "Virtual Styling",
-      summary: "从原始造型、目标单品到换装结果，用三段对照说明版型、色彩与整体气质的变化。",
-      heading: ["延展现有影像","焕新服装表达"],
-      description: "针对上新拍摄成本高、模特档期受限、搭配素材不足等需求，利用已有的人物影像与服装素材，延展不同单品、配色及造型的上身展示，减少重复拍摄，为商品上新与内容推广提供视觉支持。",
-      note: "概念示意 / 待替换作品。对照图为流程概念，并非同一人物的真实换装结果。",
-      tags: ["Virtual Styling", "Silhouette Study", "Look Comparison"],
-      images: [
-        {
-          src: "assets/stock/styling-original.jpg",
-          alt: "中性背景前的女性日常造型，换装概念原图",
-          label: "Original / 原图",
-          width: 900,
-          height: 1350
-        },
-        {
-          src: "assets/stock/styling-garment.jpg",
-          alt: "衣架上的米色西装外套与手袋，目标单品概念",
-          label: "Garment / 目标单品",
-          width: 900,
-          height: 1348
-        },
-        {
-          src: "assets/stock/styling-result.jpg",
-          alt: "白色西装造型女性坐姿肖像，换装结果概念",
-          label: "Result / 结果",
-          width: 900,
-          height: 1350
-        }
-      ]
+  "number": "03",
+  "title": "AI 换衣",
+  "en": "Virtual Styling",
+  "summary": "以指定模特、服装与背景为起点，结合动作及构图参考，延展完整的系列影像。",
+  "heading": [
+    "指定人物与服装",
+    "延展动作与场景"
+  ],
+  "description": "以指定模特、服装与背景为基础，结合动作及构图参考，制作涵盖正面、背面、行走、坐姿与细节的系列画面，为商品展示与品牌内容提供更多视觉选择。",
+  "note": "案例展示 / 指定模特 · 服装 · 背景 · 动作",
+  "tags": [
+    "Model & Garment",
+    "Pose Direction",
+    "Scene Consistency"
+  ],
+  "images": [
+    {
+      "src": "assets/styling/case-01/result-04.jpg",
+      "width": 1340,
+      "height": 1785,
+      "alt": "指定模特身穿紫色花卉连衣裙，正面成片"
     },
+    {
+      "src": "assets/styling/case-01/result-02.jpg",
+      "width": 1340,
+      "height": 1785,
+      "alt": "指定模特身穿紫色花卉连衣裙，背身成片"
+    },
+    {
+      "src": "assets/styling/case-01/result-01.jpg",
+      "width": 1340,
+      "height": 1785,
+      "alt": "指定模特身穿紫色花卉连衣裙，侧身成片"
+    }
+  ]
+},
     motion: {
       number: "04",
       title: "动态影像",
@@ -175,7 +179,7 @@ if(!$('category-switch'))return;
 const steps={
  campaigns:[['视觉定调','以服装轮廓、色彩与材质确定画面语气。'],['构图与光线','围绕服装组织人物姿态、光线与背景。'],['单图延展','探索不同风格的广告横幅与时装大片。']],
  series:[['系列语言','确定人物、服装与场景的一致性目标。'],['造型变化','围绕服装品类安排造型与取景节奏。'],['连续叙事','以连贯画面呈现系列服装与视觉方向。']],
- styling:[['原始造型','以原图作为人物、姿态与场景参考。'],['目标服装','明确服装的版型、材质与搭配方向。'],['结果概念','三图说明流程，并非同一人物的实际换装结果。']],
+ styling:[['素材设定','确定人物形象、目标服装与背景，建立统一的视觉基准。'],['动作与构图','参考侧身、背身、行走与坐姿，明确姿态和镜头范围。'],['系列成片','围绕相同人物、服装与背景，呈现多种动作及服装细节。']],
  motion:[['服装与人物','以礼服细节与人物姿态呈现时装表达。'],['光线与节奏','通过镜头与光线变化，延展画面的氛围。'],['动态成片','将服装细节与情绪串联，呈现完整的时装叙事。']],
  homepage:[['首屏定调','用字体、影像与留白建立品牌第一印象。'],['陈列与材质','组织空间、服装陈列与材质细节。'],['平面长图','展示平面视觉概念，不作为网页开发服务。']]
 };
@@ -259,6 +263,32 @@ imageViewport.addEventListener('click',event=>{
 imageDialog.addEventListener('keydown',event=>{if(event.key==='+'||event.key==='='){event.preventDefault();zoomCenter(1.25);}else if(event.key==='-'){event.preventDefault();zoomCenter(1/1.25);}else if(event.key==='0'){event.preventDefault();resetViewer();}});
 imageDialog.addEventListener('close',()=>{largeImage.removeAttribute('src');resetViewer();});
 let seriesStripObservers=[];
+
+const stylingCase = {"inputs":[{"src":"assets/styling/case-01/model.png","width":1776,"height":2368,"alt":"指定模特","label":"指定模特","en":"MODEL"},{"src":"assets/styling/case-01/garment.png","width":1776,"height":2368,"alt":"目标服装","label":"目标服装","en":"GARMENT"},{"src":"assets/styling/case-01/background.png","width":1776,"height":2368,"alt":"指定背景","label":"指定背景","en":"BACKGROUND"}],"poses":[{"number":"01","label":"侧身","en":"Side","reference":{"src":"assets/styling/case-01/pose-01.jpeg","width":1572,"height":2098,"alt":"侧身动作与构图参考"},"result":{"src":"assets/styling/case-01/result-01.jpg","width":1340,"height":1785,"alt":"指定模特身穿紫色花卉连衣裙，侧身成片"}},{"number":"02","label":"背身","en":"Back","reference":{"src":"assets/styling/case-01/pose-02.png","width":1086,"height":1448,"alt":"背身动作与构图参考"},"result":{"src":"assets/styling/case-01/result-02.jpg","width":1340,"height":1785,"alt":"指定模特身穿紫色花卉连衣裙，背身成片"}},{"number":"03","label":"行走","en":"Walking","reference":{"src":"assets/styling/case-01/pose-03.png","width":654,"height":868,"alt":"行走动作与构图参考"},"result":{"src":"assets/styling/case-01/result-03.jpg","width":1340,"height":1785,"alt":"指定模特身穿紫色花卉连衣裙，行走成片"}},{"number":"04","label":"正面","en":"Front","reference":{"src":"assets/styling/case-01/pose-04.png","width":764,"height":1018,"alt":"正面动作与构图参考"},"result":{"src":"assets/styling/case-01/result-04.jpg","width":1340,"height":1785,"alt":"指定模特身穿紫色花卉连衣裙，正面成片"}},{"number":"05","label":"坐姿","en":"Seated","reference":{"src":"assets/styling/case-01/pose-05.jpeg","width":1162,"height":1548,"alt":"坐姿动作与构图参考"},"result":{"src":"assets/styling/case-01/result-05.jpg","width":1340,"height":1785,"alt":"指定模特身穿紫色花卉连衣裙，坐姿成片"}},{"number":"06","label":"细节","en":"Detail","reference":{"src":"assets/styling/case-01/pose-06.png","width":536,"height":714,"alt":"细节动作与构图参考"},"result":{"src":"assets/styling/case-01/result-06.jpg","width":1340,"height":1785,"alt":"指定模特身穿紫色花卉连衣裙，细节成片"}}]};
+function mountStylingCase(gallery){
+ const article=document.createElement('article');article.className='styling-case';article.setAttribute('aria-label','指定素材与系列成片展示');
+ function heading(label,en){const h=document.createElement('h3'),small=document.createElement('span');h.className='styling-section-title';h.append(document.createTextNode(label));small.textContent=en;h.append(small);return h;}
+ function photo(im,caption,cls){
+  const figure=document.createElement('figure');figure.className='styling-photo'+(cls?' '+cls:'');
+  const button=document.createElement('button');button.type='button';button.className='styling-photo-trigger';button.setAttribute('aria-label','放大查看'+im.alt);
+  const img=imageNode(im);button.append(img);
+  button.addEventListener('click',()=>{largeImage.src=im.src;largeImage.alt=im.alt;resetViewer();imageDialog.showModal();imageDialog.focus();});
+  const label=document.createElement('figcaption');label.textContent=caption;figure.append(button,label);return figure;
+ }
+ const sources=document.createElement('div');sources.className='styling-sources';
+ const inputs=document.createElement('section');inputs.className='styling-inputs';inputs.append(heading('输入素材','INPUT MATERIALS'));
+ const inputGrid=document.createElement('div');inputGrid.className='styling-input-grid';
+ stylingCase.inputs.forEach(im=>inputGrid.append(photo(im,im.label)));inputs.append(inputGrid);
+ const poses=document.createElement('section');poses.className='styling-references';poses.append(heading('动作与构图参考','POSE & FRAMING'));
+ const refGrid=document.createElement('div');refGrid.className='styling-reference-grid';
+ stylingCase.poses.forEach(p=>refGrid.append(photo(p.reference,p.number+' '+p.label)));poses.append(refGrid);
+ sources.append(inputs,poses);
+ const results=document.createElement('section');results.className='styling-results';results.append(heading('最终成片','FINAL EDIT'));
+ const mosaic=document.createElement('div');mosaic.className='styling-result-grid';
+ [3,1,0,2,4,5].forEach((index,i)=>{const p=stylingCase.poses[index];mosaic.append(photo(p.result,p.number+' '+p.label+' / '+p.en,i<2?'styling-hero styling-hero-'+i:'styling-detail'));});
+ results.append(mosaic);article.append(sources,results);gallery.replaceChildren(article);
+}
+
 function render(key,updateURL=false){
  document.querySelectorAll('#detail-gallery video').forEach(video=>video.pause());
  seriesStripObservers.forEach(observer=>observer.disconnect());seriesStripObservers=[];
@@ -279,6 +309,8 @@ function render(key,updateURL=false){
  const extraStudies=[];
  const studyImages=[...baseStudies,...extraStudies];
  gallery.replaceChildren(...studyImages.map(im=>{const f=document.createElement('figure'),c=document.createElement('figcaption'),img=imageNode(im);c.textContent=im.exampleNumber?'???? '+im.exampleNumber+' / '+im.ratio:im.label;if(im.ratio){const frame=document.createElement('div');frame.className='study-crop';frame.style.aspectRatio=im.ratio;img.alt=im.alt+'?'+im.ratio+'??????';frame.append(img);f.append(frame,c);}else{f.append(img,c);}return f;}));
+
+ if(active==='styling')mountStylingCase(gallery);
 
  if(active==='motion'){
    const figure=document.createElement('figure');figure.className='motion-film';
@@ -353,7 +385,11 @@ function render(key,updateURL=false){
   }));
  }
  $('artboard-slot').hidden=true;gallery.hidden=false;
- const galleryNote=gallery.closest('.gallery-section').querySelector('.section-line > span');if(galleryNote)galleryNote.textContent=active==='homepage'?'Homepage designs / 主页设计':active==='series'?'Fashion series / 系列套图':active==='motion'?'Fashion film / 动态影像':'Concept studies / 概念示意';
+ const galleryHeading=gallery.closest('.gallery-section').querySelector('.gallery-heading-text');
+ const galleryKicker=gallery.closest('.gallery-section').querySelector('.gallery-kicker');
+ if(galleryHeading)galleryHeading.textContent=active==='styling'?'方案一｜定制系列影像':'影像选集';
+ if(galleryKicker)galleryKicker.textContent=active==='styling'?'VIRTUAL STYLING / 定制案例':'SELECTED VISUALS';
+ const galleryNote=gallery.closest('.gallery-section').querySelector('.section-line > span');if(galleryNote)galleryNote.textContent=active==='homepage'?'Homepage designs / 主页设计':active==='series'?'Fashion series / 系列套图':active==='motion'?'Fashion film / 动态影像':active==='styling'?'From reference to final / 从参考到成片':'Concept studies / 概念示意';
  if(updateURL){try{history.pushState({category:active},'','work.html?category='+active);}catch(_){}}
 }
 $('category-switch').addEventListener('click',e=>{const a=e.target.closest('[data-category]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();render(a.dataset.category,true);$('category-switch').querySelector('[aria-current]').focus({preventScroll:true});});
