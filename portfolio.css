@@ -216,3 +216,32 @@
 /* Smaller campaign images while keeping their natural proportions. */
 @media(min-width:1025px){.detail-gallery.gallery--campaigns{columns:4}}
 @media(min-width:768px) and (max-width:1024px){.detail-gallery.gallery--campaigns{columns:3}}
+
+/* Keep portrait films at their original aspect ratio with native playback controls. */
+.detail-gallery.gallery--motion{display:block}
+.gallery--motion .motion-film{width:min(100%,620px);margin-inline:auto}
+.motion-film video{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#151512}
+.motion-film figcaption{display:flex;justify-content:space-between;padding-top:4px}
+
+/* Use native horizontal swiping for larger series on phones. */
+@media(max-width:767px){
+ .detail-gallery .series-strip-track{
+  display:flex;gap:var(--series-photo-gap);overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scrollbar-width:thin;padding:0 0 12px;isolation:auto
+ }
+ .detail-gallery .series-strip-track::-webkit-scrollbar{display:block;height:6px}
+ .detail-gallery .series-strip-track::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+ .detail-gallery .series-strip-card,.detail-gallery .series-strip-card + .series-strip-card{
+  flex:0 0 160px;width:160px;min-width:0;margin:0;aspect-ratio:auto;scroll-snap-align:start
+ }
+ .detail-gallery .series-strip-card,.detail-gallery .series-strip-card:hover,.detail-gallery .series-strip-card:focus-visible{
+  transform:none;transition:none
+ }
+ .detail-gallery .series-strip-card img{width:100%;height:auto;transform:none}
+ .series-strip-controls{display:none}
+}
+
+/* Reduce the height of desktop category cards. */
+@media(min-width:768px){
+ .category-switch a{gap:10px;padding:14px 16px}
+}
